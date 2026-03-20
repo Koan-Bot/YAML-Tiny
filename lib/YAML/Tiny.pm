@@ -528,11 +528,18 @@ sub _load_hash {
                 $hash->{$key} = undef;
                 return 1;
             }
-            if ( $lines->[0] =~ /^(\s*)-/ ) {
-                $hash->{$key} = [];
-                $self->_load_array(
-                    $hash->{$key}, [ @$indent, length($1) ], $lines
-                );
+            if ( $lines->[0] =~ /^(\s*)-(?:\s|$)/ ) {
+                my $indent2 = length($1);
+                if ( $indent2 < $indent->[-1] ) {
+                    # Sequence indicator at outer indent
+                    # is not our value
+                    $hash->{$key} = undef;
+                } else {
+                    $hash->{$key} = [];
+                    $self->_load_array(
+                        $hash->{$key}, [ @$indent, $indent2 ], $lines
+                    );
+                }
             } elsif ( $lines->[0] =~ /^(\s*)./ ) {
                 my $indent2 = length("$1");
                 if ( $indent->[-1] >= $indent2 ) {

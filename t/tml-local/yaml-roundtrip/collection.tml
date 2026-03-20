@@ -90,6 +90,19 @@ bar:
 
 
 ######################################################################
+# GitHub #58 - List item after hash with empty value should not be
+# swallowed as a value of the hash
+=== list items with empty hash values
+--- yaml
+---
+- foo:
+   bar:
+- foo2:
+   bar2: {}
+--- perl
+[ [ { foo => { bar => undef } }, { foo2 => { bar2 => {} } } ] ]
+
+######################################################################
 # Non-Indenting Sub-List
 
 === Non-indenting sub-list

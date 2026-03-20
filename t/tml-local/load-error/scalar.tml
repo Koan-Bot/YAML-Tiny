@@ -44,6 +44,13 @@ foo: `perl -V`
 --
 --- error: E_PLAIN
 
+=== dash without space is not a sequence indicator in hash value
+--- yaml
+foo:
+  -a
+  -b
+--- error: E_CLASSIFY
+
 === multi-line scalar document starting on header
 --- yaml
 \--- foo
